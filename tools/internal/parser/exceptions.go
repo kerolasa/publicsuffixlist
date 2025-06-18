@@ -19,13 +19,6 @@ func exemptFromContactInfo(entity string) bool {
 	return slices.Contains(missingEmail, entity)
 }
 
-// exemptFromSorting reports whether the block owned by entity is
-// exempt from the sorting requirement that normally applies in the
-// private domains section.
-func exemptFromSorting(entity string) bool {
-	return slices.Contains(incorrectSort, entity)
-}
-
 // exemptFromTXT reports whether the given Suffix or Wildcard is
 // exempt from the requirement to have a _psl TXT record.
 //
@@ -90,10 +83,6 @@ var missingEmail = []string{
 	".pl domains (grandfathered)",
 	"QA2",
 }
-
-// incorrectSort are entities in the private domains section that are
-// allowed to be in the wrong sort order.
-var incorrectSort = []string{}
 
 // missingTXT are the rules, written as they appear in the PSL, that
 // are exempt from the _psl TXT record requirement. These are legacy
