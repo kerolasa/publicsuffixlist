@@ -31,3 +31,22 @@ jobs:
 
       - name: Run makefile tests
         run: make test
+
+  golangci-lint:
+    name: golangci-lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: 'stable'
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v9.3.0
+        with:
+          version: latest
+          working-directory: tools
+          args: --max-issues-per-linter 100 --max-same-issues 25 ./...
