@@ -53,9 +53,12 @@ func validateSecurityTxt(ctx context.Context, b Block, client *http.Client, now 
 			return nil
 		})
 	}
-	group.Wait()
+	waitErr := group.Wait()
 
 	var errs []error
+	if waitErr != nil {
+		errs = append(errs, waitErr)
+	}
 	for _, err := range results {
 		if err != nil {
 			errs = append(errs, err)
@@ -92,6 +95,7 @@ func fetchSecurityTxt(ctx context.Context, client *http.Client, dom domain.Name)
 	if err != nil {
 		return "", err
 	}
+	//nolint:errcheck
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
 		return "", fmt.Errorf("HTTP status %d", resp.StatusCode)

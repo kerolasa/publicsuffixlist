@@ -115,7 +115,9 @@ func TestValidateSecurityTxt(t *testing.T) {
 			return
 		}
 		w.Header().Set("Content-Type", f.contentType)
-		w.Write([]byte(f.body))
+		if _, err := w.Write([]byte(f.body)); err != nil {
+			t.Errorf("could not write response: %s", err)
+		}
 	}))
 	defer server.Close()
 
@@ -176,7 +178,7 @@ func TestValidateSecurityTxtRedirects(t *testing.T) {
 
 	serve := func(w http.ResponseWriter) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		w.Write([]byte(valid))
+		_, _ = w.Write([]byte(valid))
 	}
 
 	// Cleartext server, for the downgrade redirect below. It answers

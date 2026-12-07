@@ -31,7 +31,7 @@ type ErrUnexpectedLineBreak struct {
 }
 
 func (e ErrUnexpectedLineBreak) Error() string {
-	return fmt.Sprintf("%s: line break character other than \\n inside line", e.SourceRange.LocationString())
+	return fmt.Sprintf("%s: line break character other than \\n inside line", e.LocationString())
 }
 
 // ErrSectionInSuffixBlock reports that a comment within a suffix
@@ -180,7 +180,7 @@ type ErrSuffixOutsideSection struct {
 }
 
 func (e ErrSuffixOutsideSection) Error() string {
-	return fmt.Sprintf("%s: suffix block is outside of any section", e.Suffixes.SourceRange.LocationString())
+	return fmt.Sprintf("%s: suffix block is outside of any section", e.Suffixes.LocationString())
 }
 
 type ErrDuplicateSuffix struct {
