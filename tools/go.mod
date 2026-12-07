@@ -14,4 +14,4 @@ require (
 	golang.org/x/text v0.44.0
 )
 
-require github.com/google/go-querystring v1.1.0 // indirect
+require github.com/google/go-querystring v1.2.0 // indirect
